@@ -38,7 +38,10 @@ public sealed class FinvexDbContext(DbContextOptions<FinvexDbContext> options) :
             entity.Property(x => x.Usuario).HasMaxLength(100).IsRequired();
             entity.Property(x => x.PasswordHash).HasMaxLength(255).IsRequired();
             entity.Property(x => x.LimiteCredito).HasPrecision(18, 2);
+            // CORRECCION 1: persistencia de tasas con nueve decimales.
+            // CODIGO ANTERIOR: entity.Property(x => x.TasaCompensatoria).HasPrecision(18, 7);
             entity.Property(x => x.TasaCompensatoria).HasPrecision(18, 9);
+            // CODIGO ANTERIOR: entity.Property(x => x.TasaMoratoria).HasPrecision(18, 7);
             entity.Property(x => x.TasaMoratoria).HasPrecision(18, 9);
             entity.HasIndex(x => new { x.TiendaId, x.Dni }).IsUnique();
             entity.HasIndex(x => new { x.TiendaId, x.Usuario }).IsUnique();

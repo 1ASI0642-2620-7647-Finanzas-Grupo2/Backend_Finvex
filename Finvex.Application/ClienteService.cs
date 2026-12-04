@@ -17,7 +17,9 @@ public static class ValidacionesCliente
         if (horaCorte < TimeSpan.Zero || horaCorte >= TimeSpan.FromDays(1)) return "La hora de corte debe estar entre 00:00:00 y 23:59:59.";
         if (!Enum.IsDefined(tipoTasa)) return "El tipo de tasa debe ser Nominal o Efectiva.";
         if (!Enum.IsDefined(moneda)) return "La moneda debe ser PEN o USD.";
-        return null;
+        // CORRECCION 7: antes se aceptaba cualquier tasa positiva.
+        // CODIGO ANTERIOR: return null;
+        return LimitesBcrp.Validar(tipoTasa, moneda, tasaCompensatoria, tasaMoratoria, HoraLima.Ahora.Date);
     }
 }
 
@@ -40,7 +42,10 @@ public sealed class ClienteService(IClienteRepository clientes, IFinancialEngine
         cliente.NombresCompletos = request.Nombres.Trim();
         cliente.LimiteCredito = decimal.Round(request.LimiteCredito, 2, MidpointRounding.AwayFromZero);
         cliente.TipoTasa = request.TipoTasa;
+        // CORRECCION 1: guardar tasas con nueve decimales.
+        // CODIGO ANTERIOR: cliente.TasaCompensatoria = decimal.Round(request.TasaCompensatoria, 7, MidpointRounding.AwayFromZero);
         cliente.TasaCompensatoria = decimal.Round(request.TasaCompensatoria, 9, MidpointRounding.AwayFromZero);
+        // CODIGO ANTERIOR: cliente.TasaMoratoria = decimal.Round(request.TasaMoratoria, 7, MidpointRounding.AwayFromZero);
         cliente.TasaMoratoria = decimal.Round(request.TasaMoratoria, 9, MidpointRounding.AwayFromZero);
         cliente.DiaCorte = request.DiaCorte;
         cliente.DiaPago = request.DiaPago;

@@ -84,6 +84,11 @@ public sealed class CreditosController(
 
                 return BadRequest($"La descripción del producto debe tener entre {ValidacionesEntrada.DescripcionProductoMinima} y {ValidacionesEntrada.DescripcionProductoMaxima} caracteres.");
 
+            // CORRECCION 7: verificar limites tambien al otorgar un credito nuevo.
+            // CODIGO ANTERIOR: financialEngine.ValidarCompra(cliente, precioCredito, request.Modalidad, request.PlazoMeses);
+            var fechaPacto = request.FechaCompra.HasValue ? HoraLima.Normalizar(request.FechaCompra.Value).Date : HoraLima.Ahora.Date;
+            var errorTasa = LimitesBcrp.Validar(cliente.TipoTasa, cliente.Moneda, cliente.TasaCompensatoria, cliente.TasaMoratoria, fechaPacto);
+            if (errorTasa is not null) throw new DomainException(errorTasa);
             financialEngine.ValidarCompra(cliente, precioCredito, request.Modalidad, request.PlazoMeses);
 
         }
@@ -256,6 +261,8 @@ public sealed class CreditosController(
 
         if (request.Monto <= 0) return BadRequest("El monto debe ser mayor que cero.");
 
+        // CORRECCION 5: usar fecha real de Lima para calcular los dias de atraso.
+        // CODIGO ANTERIOR: var fechaPago = (request.FechaPago.HasValue ? HoraLima.Normalizar(request.FechaPago.Value) : HoraLima.Ahora).Date;
         var fechaPago = HoraLima.Ahora.Date;
         if (request.FechaPago.HasValue && HoraLima.Normalizar(request.FechaPago.Value).Date != fechaPago)
             return BadRequest("Los pagos reales solo pueden registrarse con la fecha actual de Lima.");
@@ -358,6 +365,9 @@ public sealed class CreditosController(
 
             .ToArray();
 
+        // CORRECCION 2, 3 y 4: el interes exigible no es el costo total original del credito.
+        // CODIGO ANTERIOR: return new EstadoCuentaItemResponse(compra.Id, compra.Producto, compra.SaldoCapital, exigibles.Sum(x => x.Interes),
+        //     exigibles.Sum(x => x.Mora), exigibles.Sum(x => x.Total), estado, cuotas);
         var interesGracia = compra.Modalidad == ModalidadCompra.Cuotas
             ? compra.Cronogramas.Sum(x => x.Amortizacion) - compra.PrecioCredito : 0m;
         var totalFinanciamiento = compra.Modalidad == ModalidadCompra.Cuotas
