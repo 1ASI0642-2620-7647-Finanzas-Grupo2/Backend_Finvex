@@ -13,11 +13,11 @@ public sealed class FinancialEngineService : IFinancialEngineService
         var valor = tipoTasa == TipoTasa.Nominal
             ? tasa / DiasAnioComercial * DiasMesComercial
             : (decimal)(Math.Pow((double)(1m + tasa), (double)DiasMesComercial / DiasAnioComercial) - 1d);
-        return decimal.Round(valor, 7, MidpointRounding.AwayFromZero);
+        return decimal.Round(valor, 9, MidpointRounding.AwayFromZero);
     }
 
     public decimal CalcularTed(decimal tem) => decimal.Round(
-        (decimal)(Math.Pow((double)(1m + tem), 1d / DiasMesComercial) - 1d), 7, MidpointRounding.AwayFromZero);
+        (decimal)(Math.Pow((double)(1m + tem), 1d / DiasMesComercial) - 1d), 9, MidpointRounding.AwayFromZero);
 
     public decimal CalcularCuotaFrancesa(decimal capital, decimal tem, int plazoMeses)
     {

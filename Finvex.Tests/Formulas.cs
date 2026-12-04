@@ -6,15 +6,15 @@ internal static class Formulas
 {
     public static decimal R2(decimal valor) => decimal.Round(valor, 2, MidpointRounding.AwayFromZero);
 
-    public static decimal R7(decimal valor) => decimal.Round(valor, 7, MidpointRounding.AwayFromZero);
+    public static decimal R9(decimal valor) => decimal.Round(valor, 9, MidpointRounding.AwayFromZero);
 
     public static decimal Pow(decimal baseValor, double exponente) => (decimal)Math.Pow((double)baseValor, exponente);
 
     public static decimal Tem(TipoTasa tipo, decimal tasa) => tipo == TipoTasa.Nominal
-        ? R7(tasa / 360m * 30m)
-        : R7(Pow(1m + tasa, 30d / 360d) - 1m);
+        ? R9(tasa / 360m * 30m)
+        : R9(Pow(1m + tasa, 30d / 360d) - 1m);
 
-    public static decimal Ted(decimal tem) => R7(Pow(1m + tem, 1d / 30d) - 1m);
+    public static decimal Ted(decimal tem) => R9(Pow(1m + tem, 1d / 30d) - 1m);
 
     public static decimal Interes(decimal saldo, decimal ted, int dias) => dias <= 0 ? 0m : R2(saldo * (Pow(1m + ted, dias) - 1m));
 

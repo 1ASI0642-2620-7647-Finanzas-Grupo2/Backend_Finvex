@@ -13,9 +13,9 @@ public sealed class JuegosDePruebaTests
         var cliente = Escenarios.ClienteJuego1();
         var compra = Escenarios.AgregarCompra(cliente, motor, 1, "Refrigeradora", 900m, ModalidadCompra.Cuotas, 3, new DateTime(2026, 9, 15, 10, 30, 0));
 
-        Assert.Equal(0.0399441m, motor.ConvertirATem(cliente.TipoTasa, cliente.TasaCompensatoria));
-        Assert.Equal(0.0013064m, motor.CalcularTedCompensatoria(cliente));
-        Assert.Equal(0.0016341m, motor.CalcularTedMoratoria(cliente));
+        Assert.Equal(0.039944108m, motor.ConvertirATem(cliente.TipoTasa, cliente.TasaCompensatoria));
+        Assert.Equal(0.001306418m, motor.CalcularTedCompensatoria(cliente));
+        Assert.Equal(0.001634074m, motor.CalcularTedMoratoria(cliente));
         Assert.Equal(11, motor.CalcularDiasGracia(compra, cliente));
 
         var cuotas = compra.Cronogramas.OrderBy(x => x.NroCuota)
@@ -41,9 +41,9 @@ public sealed class JuegosDePruebaTests
         Escenarios.AgregarCompra(cliente, motor, 2, "Aceite caja", 120m, ModalidadCompra.FinDeMes, 1, new DateTime(2026, 3, 25, 23, 0, 0));
         Escenarios.AgregarCompra(cliente, motor, 3, "Azúcar 10 kg", 80m, ModalidadCompra.FinDeMes, 1, new DateTime(2026, 3, 26, 8, 0, 0));
 
-        Assert.Equal(0.0300000m, motor.ConvertirATem(cliente.TipoTasa, cliente.TasaCompensatoria));
-        Assert.Equal(0.0009858m, motor.CalcularTedCompensatoria(cliente));
-        Assert.Equal(0.0013082m, motor.CalcularTedMoratoria(cliente));
+        Assert.Equal(0.030000000m, motor.ConvertirATem(cliente.TipoTasa, cliente.TasaCompensatoria));
+        Assert.Equal(0.000985779m, motor.CalcularTedCompensatoria(cliente));
+        Assert.Equal(0.001308212m, motor.CalcularTedMoratoria(cliente));
 
         var aTiempo = motor.CalcularExigible(cliente, new DateTime(2026, 4, 5));
         Assert.Equal(new[] { (150m, 3.89m, 26), (120m, 1.31m, 11) },

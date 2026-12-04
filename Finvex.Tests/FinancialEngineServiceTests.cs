@@ -17,8 +17,8 @@ public sealed class FinancialEngineServiceTests
     {
         var valor = (decimal)tasa;
         var esperado = tipo == TipoTasa.Nominal
-            ? R7(valor / 360m * 30m)
-            : R7((decimal)Math.Pow(1d + tasa, 30d / 360d) - 1m);
+            ? R9(valor / 360m * 30m)
+            : R9((decimal)Math.Pow(1d + tasa, 30d / 360d) - 1m);
 
         Assert.Equal(esperado, motor.ConvertirATem(tipo, valor));
     }
@@ -26,8 +26,8 @@ public sealed class FinancialEngineServiceTests
     [Fact]
     public void ConvertirATem_ValoresConocidos()
     {
-        Assert.Equal(0.0300000m, motor.ConvertirATem(TipoTasa.Nominal, 0.36m));
-        Assert.Equal(0.0399441m, motor.ConvertirATem(TipoTasa.Efectiva, 0.60m));
+        Assert.Equal(0.030000000m, motor.ConvertirATem(TipoTasa.Nominal, 0.36m));
+        Assert.Equal(0.039944108m, motor.ConvertirATem(TipoTasa.Efectiva, 0.60m));
     }
 
     [Theory]
@@ -36,7 +36,7 @@ public sealed class FinancialEngineServiceTests
     [InlineData(0.0502017)]
     public void CalcularTed_EsLaRaizTreintavaDeLaTem(double tem)
     {
-        var esperado = R7((decimal)Math.Pow(1d + tem, 1d / 30d) - 1m);
+        var esperado = R9((decimal)Math.Pow(1d + tem, 1d / 30d) - 1m);
 
         Assert.Equal(esperado, motor.CalcularTed((decimal)tem));
     }
@@ -47,7 +47,7 @@ public sealed class FinancialEngineServiceTests
         var tem = 0.03m;
         var ted = motor.CalcularTed(tem);
 
-        Assert.Equal(tem, R7(Pow(1m + ted, 30) - 1m), 5);
+        Assert.Equal(tem, R9(Pow(1m + ted, 30) - 1m), 5);
     }
 
     [Theory]

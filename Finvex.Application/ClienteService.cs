@@ -40,8 +40,8 @@ public sealed class ClienteService(IClienteRepository clientes, IFinancialEngine
         cliente.NombresCompletos = request.Nombres.Trim();
         cliente.LimiteCredito = decimal.Round(request.LimiteCredito, 2, MidpointRounding.AwayFromZero);
         cliente.TipoTasa = request.TipoTasa;
-        cliente.TasaCompensatoria = decimal.Round(request.TasaCompensatoria, 7, MidpointRounding.AwayFromZero);
-        cliente.TasaMoratoria = decimal.Round(request.TasaMoratoria, 7, MidpointRounding.AwayFromZero);
+        cliente.TasaCompensatoria = decimal.Round(request.TasaCompensatoria, 9, MidpointRounding.AwayFromZero);
+        cliente.TasaMoratoria = decimal.Round(request.TasaMoratoria, 9, MidpointRounding.AwayFromZero);
         cliente.DiaCorte = request.DiaCorte;
         cliente.DiaPago = request.DiaPago;
         cliente.Moneda = moneda;
