@@ -256,7 +256,9 @@ public sealed class CreditosController(
 
         if (request.Monto <= 0) return BadRequest("El monto debe ser mayor que cero.");
 
-        var fechaPago = (request.FechaPago.HasValue ? HoraLima.Normalizar(request.FechaPago.Value) : HoraLima.Ahora).Date;
+        var fechaPago = HoraLima.Ahora.Date;
+        if (request.FechaPago.HasValue && HoraLima.Normalizar(request.FechaPago.Value).Date != fechaPago)
+            return BadRequest("Los pagos reales solo pueden registrarse con la fecha actual de Lima.");
 
         ResultadoPago resultado;
 
@@ -356,9 +358,16 @@ public sealed class CreditosController(
 
             .ToArray();
 
+        var interesGracia = compra.Modalidad == ModalidadCompra.Cuotas
+            ? compra.Cronogramas.Sum(x => x.Amortizacion) - compra.PrecioCredito : 0m;
+        var totalFinanciamiento = compra.Modalidad == ModalidadCompra.Cuotas
+            ? compra.Cronogramas.Sum(x => x.CuotaFija)
+            : compra.PrecioCredito + financialEngine.CalcularInteresDiario(compra.PrecioCredito,
+                financialEngine.CalcularTedCompensatoria(cliente), financialEngine.CalcularDiasGracia(compra, cliente));
         return new EstadoCuentaItemResponse(compra.Id, compra.Producto, compra.SaldoCapital, exigibles.Sum(x => x.Interes),
 
-            exigibles.Sum(x => x.Mora), exigibles.Sum(x => x.Total), estado, cuotas);
+            exigibles.Sum(x => x.Mora), exigibles.Sum(x => x.Total), estado, cuotas,
+            compra.PrecioCredito, interesGracia, totalFinanciamiento - compra.PrecioCredito, totalFinanciamiento);
 
     }
 

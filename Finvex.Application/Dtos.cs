@@ -9,7 +9,7 @@ public sealed record CrearCompraRequest(string Producto, decimal PrecioCredito, 
 public sealed record RegistrarPagoRequest(decimal Monto, DateTime? FechaPago);
 public sealed record CompraResponse(long Id, string Producto, decimal PrecioCredito, ModalidadCompra Modalidad, EstadoCompra Estado);
 public sealed record CuotaResponse(int Numero, DateTime Vencimiento, decimal Cuota, decimal Interes, decimal Amortizacion, EstadoCronograma Estado);
-public sealed record EstadoCuentaItemResponse(long CompraId, string Producto, decimal CapitalPendiente, decimal InteresCompensatorio, decimal InteresMoratorio, decimal TotalExigible, EstadoCompra Estado, IReadOnlyCollection<CuotaResponse> Cuotas);
+public sealed record EstadoCuentaItemResponse(long CompraId, string Producto, decimal CapitalPendiente, decimal InteresCompensatorio, decimal InteresMoratorio, decimal TotalExigible, EstadoCompra Estado, IReadOnlyCollection<CuotaResponse> Cuotas, decimal PrecioOriginal = 0m, decimal InteresGracia = 0m, decimal InteresTotalFinanciamiento = 0m, decimal TotalFinanciamiento = 0m);
 public sealed record EstadoCuentaResponse(
     long ClienteId,
     Moneda Moneda,
