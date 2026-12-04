@@ -158,8 +158,6 @@ public sealed class FinancialEngineServiceTests
         var cliente = Escenarios.ClienteJuego2();
         cliente.TasaMoratoria = 0m;
 
-        // CORRECCION 7: no cobrar una mora no pactada.
-        // CODIGO ANTERIOR: Assert.Equal(motor.CalcularTedCompensatoria(cliente), motor.CalcularTedMoratoria(cliente));
         Assert.Equal(0m, motor.CalcularTedMoratoria(cliente));
     }
 

@@ -2,8 +2,7 @@ using Finvex.Domain;
 
 namespace Finvex.Application;
 
-// CORRECCION 7: topes BCRP para operaciones entre personas ajenas al sistema financiero.
-// CODIGO ANTERIOR: no existia validacion de topes.
+// Corrección 2: validar los topes de tasas compensatorias y moratorias del BCRP según moneda y vigencia.
 // Circular 0008-2021-BCRP, secciones I.A.3, I.C.2, II.A.3 y II.C.2.
 // Actualizar esta tabla cada mayo y noviembre; no extrapolar periodos desconocidos.
 public static class LimitesBcrp

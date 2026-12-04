@@ -13,14 +13,10 @@ public sealed class FinancialEngineService : IFinancialEngineService
         var valor = tipoTasa == TipoTasa.Nominal
             ? tasa / DiasAnioComercial * DiasMesComercial
             : (decimal)(Math.Pow((double)(1m + tasa), (double)DiasMesComercial / DiasAnioComercial) - 1d);
-        // CORRECCION 1: TEM con nueve decimales; moneda conserva dos.
-        // CODIGO ANTERIOR: return decimal.Round(valor, 7, MidpointRounding.AwayFromZero);
+        // Corrección 1: calcular la TEM y la TED con nueve decimales; conservar dos para importes monetarios.
         return decimal.Round(valor, 9, MidpointRounding.AwayFromZero);
     }
 
-    // CORRECCION 1: TED con nueve decimales.
-    // CODIGO ANTERIOR: public decimal CalcularTed(decimal tem) => decimal.Round(
-    //     (decimal)(Math.Pow((double)(1m + tem), 1d / DiasMesComercial) - 1d), 7, MidpointRounding.AwayFromZero);
     public decimal CalcularTed(decimal tem) => decimal.Round(
         (decimal)(Math.Pow((double)(1m + tem), 1d / DiasMesComercial) - 1d), 9, MidpointRounding.AwayFromZero);
 
@@ -103,8 +99,6 @@ public sealed class FinancialEngineService : IFinancialEngineService
         CalcularTed(ConvertirATem(cliente.TipoTasa, cliente.TasaCompensatoria));
 
     public decimal CalcularTedMoratoria(Cliente cliente) =>
-        // CORRECCION 7: cero significa que no se pacto mora; no sustituir por una tasa que podria exceder el tope BCRP.
-        // CODIGO ANTERIOR: CalcularTed(ConvertirATem(cliente.TipoTasa, cliente.TasaMoratoria > 0m ? cliente.TasaMoratoria : cliente.TasaCompensatoria));
         CalcularTed(ConvertirATem(cliente.TipoTasa, cliente.TasaMoratoria));
 
     public decimal CalcularDeudaCapital(Cliente cliente) =>
@@ -169,8 +163,6 @@ public sealed class FinancialEngineService : IFinancialEngineService
         if (exigible.Total <= 0m) throw new DomainException($"El cliente no tiene montos exigibles al {fechaTexto}.");
         var montoPago = decimal.Round(monto, 2, MidpointRounding.AwayFromZero);
         var totalTexto = exigible.Total.ToString("0.00", CultureInfo.InvariantCulture);
-        // CORRECCION 6: conservar validacion existente del importe exacto, incluida la mora.
-        // CODIGO ANTERIOR Y VIGENTE: if (montoPago < exigible.Total) se rechaza el pago parcial.
         if (montoPago < exigible.Total)
             throw new DomainException($"No se aceptan pagos parciales. El monto exacto exigible al {fechaTexto} es {totalTexto}.");
         if (montoPago > exigible.Total)
