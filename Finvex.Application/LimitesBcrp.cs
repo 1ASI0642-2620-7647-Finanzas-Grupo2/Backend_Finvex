@@ -3,8 +3,6 @@ using Finvex.Domain;
 namespace Finvex.Application;
 
 // Corrección 2: validar los topes de tasas compensatorias y moratorias del BCRP según moneda y vigencia.
-// Circular 0008-2021-BCRP, secciones I.A.3, I.C.2, II.A.3 y II.C.2.
-// Actualizar esta tabla cada mayo y noviembre; no extrapolar periodos desconocidos.
 public static class LimitesBcrp
 {
     public static string? Validar(TipoTasa tipo, Moneda moneda, decimal compensatoria, decimal moratoria, DateTime fecha)
